@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+title: "FSO DRL Power Control"
+authors:
+  - family-names: Shabani
+    given-names: Ermiya
+license: MIT
+repository-code: https://github.com/ermiyashb/fso-continual-rl

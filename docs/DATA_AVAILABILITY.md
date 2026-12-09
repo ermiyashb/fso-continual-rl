@@ -1,0 +1,1 @@
+No measured dataset was supplied with this repository. A CSV replay interface is planned for columns `time,visibility_km,cn2`; current generated examples are synthetic and must not be described as measured.
