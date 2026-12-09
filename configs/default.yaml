@@ -1,0 +1,11 @@
+seed: 100
+distance_m: 3000
+wavelength_m: 1.55e-6
+visibility_km: 5.0
+cn2: 1.0e-15
+outage_target: 0.01
+ber_target: 1.0e-6
+step_duration_s: 1.0
+feedback_delay_steps: 1
+legacy_fog_bug: false
+control_waist: false

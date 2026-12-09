@@ -3,6 +3,7 @@ import numpy as np
 
 from physics.fog_model import fog_transmission
 from physics.turbulence_model import gamma_gamma_fading
+from physics.receiver import electrical_snr, ook_ber
 
 
 def dbm_to_watt(power_dbm):
@@ -39,6 +40,17 @@ def geometric_loss(
     return 1 - np.exp(
         -2 * receiver_radius**2 / beam_radius**2
     )
+
+def beam_wander_variance(cn2, distance, beam_waist):
+    """Andrews-Phillips centroid variance, in m^2."""
+    return float(2.42 * cn2 * distance**3 * beam_waist**(-1/3))
+
+def aperture_aware_wander_gain(aperture_radius, beam_radius, sigma_w):
+    """Exact Gaussian capture ratio with isotropic Gaussian pointing wander."""
+    a2 = aperture_radius**2
+    numerator = 1.0 - np.exp(-2*a2/(beam_radius**2 + 4*sigma_w**2))
+    denominator = 1.0 - np.exp(-2*a2/beam_radius**2)
+    return float(np.clip(numerator / max(denominator, 1e-15), 0.0, 1.0))
 
 
 def simulate_fso_channel(
@@ -95,6 +107,8 @@ def simulate_fso_channel(
     )
 
     h_turb = irradiance[0]
+    sigma_w = np.sqrt(beam_wander_variance(cn2, distance, beam_waist))
+    h_bw = aperture_aware_wander_gain(receiver_radius, beam_radius, sigma_w)
 
     # Total received optical power
     pr = (
@@ -102,6 +116,7 @@ def simulate_fso_channel(
         * eta_tx
         * eta_rx
         * h_geo
+        * h_bw
         * h_fog
         * h_turb
     )
@@ -112,6 +127,8 @@ def simulate_fso_channel(
         "received_power_dbm": watt_to_dbm(pr),
         "fog_loss": h_fog,
         "geometric_loss": h_geo,
+        "beam_wander_gain": h_bw,
+        "beam_wander_sigma_m": sigma_w,
         "turbulence_gain": h_turb,
         "beam_radius_m": beam_radius,
         "rytov_variance": sigma_r,

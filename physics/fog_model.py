@@ -31,8 +31,9 @@ def fog_attenuation(visibility, wavelength=1550):
     visibility: km
     wavelength: nm
 
-    Returns:
-        attenuation in dB/km
+    Returns attenuation in dB/km. Kim's extinction coefficient is a
+    natural-log coefficient (km^-1), hence the explicit 10 log10(e)
+    conversion is required.
     """
 
     if visibility <= 0:
@@ -46,7 +47,7 @@ def fog_attenuation(visibility, wavelength=1550):
         wavelength / 550
     ) ** (-q)
 
-    return gamma
+    return 10.0 * np.log10(np.e) * gamma
 
 
 def fog_transmission(visibility, distance=1.0,

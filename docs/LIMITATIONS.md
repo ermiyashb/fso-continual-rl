@@ -1,0 +1,1 @@
+The current revision has no hardware validation or measured weather replay. Receiver parameters are configurable assumptions. Full RL benchmark regeneration is pending installation of pinned dependencies and a working Git client.

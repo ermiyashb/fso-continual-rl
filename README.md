@@ -1,4 +1,10 @@
-# Weather-adaptive free-space optical link control
+# FSO DRL power control
+
+## Prominent v1 physics notice
+
+The submitted v1 implementation omitted the `10 log10(e)` conversion in Kim fog attenuation. Consequently, all v1 fog-based results are invalid and are retained only for historical comparison. The corrected implementation is in `physics/` and its reference is tested in `tests/test_physics.py`.
+
+This repository is being prepared as `fso-drl-power-control` (the GitHub repository rename must be performed separately).
 
 This repository is the code for the weather-adaptive FSO deep-RL comparison.
 The three-algorithm figure comes from `environment/fso_env.py` and
